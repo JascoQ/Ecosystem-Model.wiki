@@ -45,8 +45,9 @@ Consider a species number **S<sub>x</sub>**, then for each species with **S<sub>
 
 The algorithm follows few initial steps and then allows to "play" with the ecosystem:
 * initialize an **IBM** or **DCM** object
-* choose their relative argument values
+* choose their relative argument values (if any)
 * The interaction matrix is build
+
 
 
 
