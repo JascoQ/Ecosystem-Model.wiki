@@ -41,6 +41,15 @@ Since all the species are encapsulated in a sorted numbered array, it treats all
 First, it computes a chance rate of being a predator as the ratio **l/N. species**, where **l** is a prefixed costant.
 Consider a species number **S<sub>x</sub>**, then for each species with **S<sub>i</sub>**<**S<sub>x</sub>** there's a chance that **S<sub>x</sub>** individuals became predator of **S<sub>i</sub>** species.
 
+**IBM**
+The individual approach treats all the species as discrete units with unique ID and energy value. 
+To initialize an IBM object from its class:
+
+'''ruby
+eco_system=IBM(Area, Interaction method)
+end
+'''
+
 **Workflow**
 
 The algorithm follows few initial steps and then allows to "play" with the ecosystem:
