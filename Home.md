@@ -45,10 +45,100 @@ Consider a species number **S<sub>x</sub>**, then for each species with **S<sub>
 The individual approach treats all the species as discrete units with unique ID and energy value. 
 To initialize an IBM object from its class:
 
-'''ruby
-eco_system=IBM(Area, Interaction method)
-end
-'''
+```ruby
+import IBM
+eco_system=IBM(Area,Interaction Method)
+```
+Area argument accept only each kind of numerical type. Any input with decimal digit will be rounded to integer.
+Interaction method accept only two strings already explained above: **RM** and **CM**.
+
+Each time step a set of rules is implemented:
+* Pair formation - random pair creation among all the alive individuals (if N is odd, an individual remains unpaired).
+
+* Couple interactions - for each couple a different dynamic is implemented based on the interaction matrix and the individuals energy (more on this later when Interaction_dynamics() method is described.
+
+* Basal growth - to simulate conversion from chemical energy to resources for the environment a fixed energy gain (**d** costant) for all basal species is computed each time step.
+
+* Dissipation - for each animal alive is applied a reduction of his energy in order to simulate his tiredness due the daily "hunt" activity.
+
+* Reproduction - when an individual energy exceeds a certain threshold (**E_rep*** costant), a birth occurs. The "parent" individual adds a same species individual to the roster with starting energy equal to a **b** costant, while the former has a energy loss of **b**. 
+In the case of basal species, the birth occurs only if the Basal counts is below the Area value.
+
+* Death - when an individual energy decreases below 0 (it occurs only when the individual is paired with a predator or if its energy over time is completely dissipated), death occurs for the individual. It means that the individual array is deleted.
+
+
+**Class Methods**
+
+```ruby
+get_params():
+```
+just prints all the IBM arguments with the current costants values.
+
+```ruby
+Basals_counts():
+```
+prints the integer number representing the count of basal species alive.
+
+```ruby
+species_alive():
+```
+return a list of all species ID alive in the ecosystem.
+```ruby
+current_situation():
+```
+prints all the different counts (Individuals alive, different species alive, Animals/Basal species alive, number of births, number of deaths, days passed by.
+```ruby
+Add_invidual(Species=False,energy=b): 
+```
+this function adds a species individual to the ecosystem. When Species is specified as an integer number the method will add that specified species to the ecosystem, while when the arg is False, the individual species is randomly draw. 
+The energy arg likewise act as the species arg. When specified, the newborn will have a start energy equal to the input, otherwise it will have an energy equal to the b costant.
+```ruby
+Deaths(): 
+```
+prints the total number of individuals passed away (death conditions will be defined later)
+```ruby
+Births()
+```
+prints the total number of births occurred in the ecosystem.
+
+```ruby
+Individuals_per_species(plot=False):
+```
+returns a list with L components where L is the number of the different alive species. Also, if plot is set to True, an histogram of those counts will be plotted.
+
+```ruby
+Create_Pairs():
+```
+As we will see later, each time step is necessary to pair all the alive individuals in the ecosystem. The Create_Pairs() method, once called returns an array with shape (L//2, 2) filled with couple of individual IDs. sThe L//2 notation stands for the rounded result of L/2.
+
+```ruby
+Get_individual(ID):
+```
+Returns an array containing all the ID individual features: Energy, species number, ID.
+Any edit to those values will change the actual individual parameters.
+
+This function is usually called after Create_Pairs() in a loop as the following:
+```ruby
+pairs=eco_system.Create_Pairs()
+for p in pairs:
+    spec_1=eco_system.Get_individual(p[0])
+    spec_2=eco_system.Get_individual(p[1])
+```
+```ruby
+ Interaction_dynamics(species_1,species_2,is_there_space=True):
+```
+This function is called inside the main loop and encloses all the different cases of interaction which can occur between two species.
+
+Possible interactions:
+* Prey (i) - Predator (j): the former individual energy is set to 0, while the predator energy is increased of a coefficient multiplied to the prey energy. 
+**e(i) → 0** ; **e(j) → e(j) + C<sub>i</sub><sub>j</sub> x e(i)**
+
+* C<sub>i</sub><sub>j</sub>=0 : this lead to a null interaction and the individuals involved (if not basals will only dissipate energy):
+**e(i) → e(i)-d** ; **e(j) → e(j) -d **
+
+
+
+
 
 **Workflow**
 
