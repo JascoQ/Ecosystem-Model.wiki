@@ -95,11 +95,12 @@ The energy arg likewise act as the species arg. When specified, the newborn will
 ```ruby
 Deaths(): 
 ```
-prints the total number of individuals passed away (death conditions will be defined later)
+This function is called each time step and it computes a death chance among all the living individuals. Also it checks if any energy's individual is below 0, then deletes from the living individuals all the death ones and returns the total number of deaths.
 ```ruby
 Births()
 ```
-prints the total number of births occurred in the ecosystem.
+As explained above, each time step checks if any individual energy is above a fixed threshold (**E_rep**). If an individual with species=S has its energy above **E_rep**, then Add_Individual(Species=S) is called in order to add a newborn individual with fixed energy.
+In the case of basals species, the birth occurs only if Num. Basals < Area.
 
 ```ruby
 Individuals_per_species(plot=False):
@@ -125,16 +126,47 @@ for p in pairs:
     spec_2=eco_system.Get_individual(p[1])
 ```
 ```ruby
- Interaction_dynamics(species_1,species_2,is_there_space=True):
+Interaction_dynamics(species_1,species_2,is_there_space=True):
 ```
 This function is called inside the main loop and encloses all the different cases of interaction which can occur between two species.
+is_there_space is a boolean argument given each time step by the condition Num.Basals<Area.
 
 Possible interactions:
-* Prey (i) - Predator (j): the former individual energy is set to 0, while the predator energy is increased of a coefficient multiplied to the prey energy. 
-**e(i) → 0** ; **e(j) → e(j) + C<sub>i</sub><sub>j</sub> x e(i)**
+* Prey (i) - Predator (j): the former individual energy is set to 0, while the predator energy is increased by the interaction coefficient multiplied to the prey energy. 
+
+**e(i) → 0** ; **e(j) → e(j) + C<sub>i</sub><sub>j</sub>  e(i)**
 
 * C<sub>i</sub><sub>j</sub>=0 : this lead to a null interaction and the individuals involved (if not basals will only dissipate energy):
-**e(i) → e(i)-d** ; **e(j) → e(j) -d **
+
+**e(i) → e(i)-d** ; **e(j) → e(j) -d**
+
+* Basal-Basal : basals individuals doesn't interact between them, so each individual is given an energy gain called **basal growth**. To damp basals reproducing, the basal growth is applied only when is_there_space=True.
+
+**e(i) → e(i)+b** ; **e(j) → e(j)+b** 
+
+
+```ruby
+Populate(Time,I,dt=1,verbose=False,show_results=False):
+```
+
+Populate is the main class function that enclose all the above methods in order to properly simulate the time evolution.
+
+**Args:**
+* Time: it accepts only integers representing the desired time steps number.
+* I: immigration flux number. it accepts only integers representing how many individual migrate to the ecosystem each **dt**.
+* dt: set the time step for the migrated individual to arrive.
+
+Examples:
+
+I=2, dt=1 →
+Each time step two random individuals migrate to the ecosystem.
+
+I=2, dt=3 →
+Each 3 time step two random individuals migrate to the ecosystem.
+
+* verbose: allows, when True, the process status printing during the computing of all the time steps.
+* show_results: if True, prints after the last time step, a plot representing the counts of Animal/Basal species in the ecosystem through time.
+
 
 
 
