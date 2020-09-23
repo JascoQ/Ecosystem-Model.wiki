@@ -180,9 +180,11 @@ Input how many animal species:
 1000
 Input how many basal species:
 100
-I=2
-eco_system.Populate(300,I,dt=1,verbose=False,show_results=True)
+I=1
+eco_system.Populate(200,I,dt=1,verbose=False,show_results=True)
 ```
+![plot_test](https://user-images.githubusercontent.com/68162006/94047174-0231d080-fdd2-11ea-8cb5-69562f236efa.png)
+
 
 
 
