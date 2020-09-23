@@ -41,6 +41,9 @@ Since all the species are encapsulated in a sorted numbered array, it treats all
 First, it computes a chance rate of being a predator as the ratio **l/N. species**, where **l** is a prefixed costant.
 Consider a species number **S<sub>x</sub>**, then for each species with **S<sub>i</sub>**<**S<sub>x</sub>** there's a chance that **S<sub>x</sub>** individuals became predator of **S<sub>i</sub>** species.
 
+![flussodiag (1)](https://user-images.githubusercontent.com/68162006/94003189-39d15600-fd9b-11ea-9bc7-9d70b8d61afd.png)
+
+
 **IBM**
 The individual approach treats all the species as discrete units with unique ID and energy value. 
 To initialize an IBM object from its class:
@@ -173,6 +176,10 @@ Each 3 time step two random individuals migrate to the ecosystem.
 Area=10000
 method="RM"
 eco_system=IBM(Area,method)
+Input how many animal species:
+1000
+Input how many basal species:
+100
 I=2
 eco_system.Populate(300,I,dt=1,verbose=False,show_results=True)
 ```
