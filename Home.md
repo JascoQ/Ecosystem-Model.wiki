@@ -167,6 +167,15 @@ Each 3 time step two random individuals migrate to the ecosystem.
 * verbose: allows, when True, the process status printing during the computing of all the time steps.
 * show_results: if True, prints after the last time step, a plot representing the counts of Animal/Basal species in the ecosystem through time.
 
+**IBM script example**
+
+```ruby
+Area=10000
+method="RM"
+eco_system=IBM(Area,method)
+I=2
+eco_system.Populate(300,I,dt=1,verbose=False,show_results=True)
+```
 
 
 
