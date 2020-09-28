@@ -210,6 +210,8 @@ To avoid early extinction no predators are assigned to new species. The latters 
 In this model basal species are gathered all in one species (for simplicity the 0 species).
 Then, for each time step, the Lotka-Volterra equation are computed based on the random interaction matrix built until that step.
 
+![lotkavolterra](https://user-images.githubusercontent.com/68162006/94476185-6c7eb280-01d0-11eb-93d0-6db7f0274c6d.png)
+
 
 **Workflow**
 
