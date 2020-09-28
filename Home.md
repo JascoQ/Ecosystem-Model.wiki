@@ -85,7 +85,15 @@ prints the integer number representing the count of basal species alive.
 ```ruby
 species_alive():
 ```
-return a list of all species ID alive in the ecosystem.
+returns a list of all species ID alive in the ecosystem.
+```ruby
+get_predators(prey_species):
+```
+returns a list with all the species ID who predate the species given as argument.
+```ruby
+get_preys(predator_species):
+```
+returns a list with all the species ID of species predator preys.
 ```ruby
 current_situation():
 ```
@@ -149,10 +157,10 @@ Possible interactions:
 
 
 ```ruby
-Populate(Time,I,dt=1,verbose=False,show_results=False):
+Evolve(Time,I,dt=1,verbose=False,show_results=False):
 ```
 
-Populate is the main class function that enclose all the above methods in order to properly simulate the time evolution.
+Evolve is the main class function that enclose all the above methods in order to properly simulate the time evolution.
 
 **Args:**
 * Time: it accepts only integers representing the desired time steps number.
@@ -170,6 +178,13 @@ Each 3 time step two random individuals migrate to the ecosystem.
 * verbose: allows, when True, the process status printing during the computing of all the time steps.
 * show_results: if True, prints after the last time step, a plot representing the counts of Animal/Basal species in the ecosystem through time.
 
+
+```ruby
+plot_pop(Animals=True,Basals=True,Species=True,Area=False):
+```
+Returns a plot of the Basals/Animals/Species counts over time based on the given arguments.
+It's the function called with default args inside **Evolve** function when "show_results" arg is set True.
+
 **IBM script example**
 
 ```ruby
@@ -181,12 +196,14 @@ Input how many animal species:
 Input how many basal species:
 100
 I=1
-eco_system.Populate(200,I,dt=1,verbose=False,show_results=True)
+eco_system.Evolve(200,I,dt=1,verbose=False,show_results=True)
 ```
 ![plot_test](https://user-images.githubusercontent.com/68162006/94047174-0231d080-fdd2-11ea-8cb5-69562f236efa.png)
 
 
+**DCM**
 
+The Deterministic Continuous Model class has no argument. Its interaction matrix is built 
 
 
 
