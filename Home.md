@@ -203,8 +203,12 @@ eco_system.Evolve(200,I,dt=1,verbose=False,show_results=True)
 
 **DCM**
 
-The Deterministic Continuous Model class has no argument. Its interaction matrix is built 
+The Deterministic Continuous Model class has no argument. The goal is to get an approximation of an ecosystem with an infinite number of possible species. In order to achieve this we fix a arbitrary huge number for the number of different species allowed (**S>2000**).
+Then, once called the Evolve function, each time step a fixed number of new species enter the ecosystem and randomly get assigned a set of preys.
+To avoid early extinction no predators are assigned to new species. The latters became potential preys starting from the next time step.
 
+In this model basal species are gathered all in one species (for simplicity the 0 species).
+Then, for each time step, the Lotka-Volterra equation are computed based on the random interaction matrix built until that step.
 
 
 **Workflow**
