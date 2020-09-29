@@ -274,12 +274,14 @@ It returns a plot of all species biomasses over time if **Livings_only** is set 
 **yuplimit** allows to adjust the y-axis upper limit useful when species biomasses have huge value differences. When left to False, it assumed the biggest biomass value found in the population array.
 
 **DCM script example**
+
+```ruby
 import DCM
 eco_system=DCM()
 eco_system.Evolve(150,1)
 eco_system.plot_pop(Livings_only=True,species_t=False,yuplimit=False)
 ![DCM_plot](https://user-images.githubusercontent.com/68162006/94610158-255ff280-02a0-11eb-8552-cfbb63e89ab4.png)
-
+```
 
 **Workflow**
 
