@@ -268,10 +268,17 @@ It checks first if the number of species alive is equal to the maximum number of
 The last step is to call Extinction() and then update the population array with the current biomasses value.
 
 ```ruby
-plot_pop(Livings_only=True,N_species=True,yuplimit=200):
+plot_pop(Livings_only=True,species_t=True,yuplimit=200):
 ```
-It returns a plot of all species biomasses over time if **Livings_only** is set True. **N_species** when set True add to the plot a curve with the number of different species alive over time.
-**yuplimit** allows to adjust the y-axis upper limit useful when species biomasses have huge value differences.
+It returns a plot of all species biomasses over time if **Livings_only** is set True. **species_t** when set True add to the plot a curve with the number of different species alive over time.
+**yuplimit** allows to adjust the y-axis upper limit useful when species biomasses have huge value differences. When left to False, it assumed the biggest biomass value found in the population array.
+
+**DCM script example**
+import DCM
+eco_system=DCM()
+eco_system.Evolve(150,1)
+eco_system.plot_pop(Livings_only=True,species_t=False,yuplimit=False)
+
 
 **Workflow**
 
