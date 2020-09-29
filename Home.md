@@ -23,7 +23,7 @@ To rules interaction dynamics between species a *N*x*N* matrix called *gamma* is
 The former includes all the species which occupy the lowest trophic level in the food chain.
 They can be thought as the species which convert solar energy into resources for the environment.
 
-In the case of **DCM** there's no need of specify the overall number of species because it is considered infinite. Of course there's no such things in computer science, so a significantly great number **S** (>1000) is taken to represent the number of species.
+In the case of **DCM** there's no need of specify the overall number of species because it is considered infinite. Of course there's no such things in computer science, so a significantly great number **S** (>2000) is taken to represent the number of species.
 Each time a species enter the system, a specific number of preys (N_preys) is randomly extracted between 1 and a costant **l**, then N_preys are randomly chosen among the present species, so that the relative gamma components are initialized randomly between 0 and a costant **E**, representing the maximum value of energy gain that a predator can achieve eating a prey.
 
 
@@ -219,10 +219,59 @@ where it is assumed that α and β are fixed constant equivalents for all specie
 import DCM
 Eco_system=DCM()
 ```
+
+![Untitled Diagram](https://user-images.githubusercontent.com/68162006/94601463-d744f200-0293-11eb-9979-fb7ebf5815e9.png)
+
 **Class Methods**
+```ruby
+Livings(pop=None):
+```
+Returns an array filled with all the species ID which have a biomass value greater than zero.
 
+```ruby
+Animals(pop=None):
+```
+Returns an array filled with all the species ID which are alive but without counting the basal species.
 
+```ruby
+get_index(ID,prey=False,predator=False):
+```
+Returns one or two array filled with the ID.respectively of preys species and predator species of the species ID given as first argument.
 
+```ruby
+New_species():
+```
+This function is called in the migration section and when allowed to execute it extracts a not yet aliving species from the pool and randomly assigns preys from the set of ecosystem livings species. 
+The new species will have a fixed starting biomass.
+
+```ruby
+migration(I):
+```
+This function iterates the New_species() function over **I** value. It then update the Population array with the new species ID and starting biomass.
+
+```ruby
+f(N_sel,t):
+```
+This function encloses the symbolic computation of the Lotka-Volterra equation for each species. It builds an array in which each component describes the relative species Lotka-Volterra equation. It is optimized to solve the equations only for the species with non-zero biomass (N_sel).
+Also it is computed in order to obtain a suitable array for the **scipy.integrate.odeint** function. 
+
+```ruby
+Extinction():
+```
+It simply checks if any species has biomass equal or below zero and when happens deletes all the relative species interactions from the gamma matrix.
+
+```ruby
+Evolve(T,I,dt=1):
+```
+As for the **IBM** case, the Evolve function encloses all the other function calls. The above flowchart give an overview on the script approach. 
+It checks first if the number of species alive is equal to the maximum number of species allowed; if False, proceeds to the migration process. Then the Lotka-Volterra equations are computed.
+The last step is to call Extinction() and then update the population array with the current biomasses value.
+
+```ruby
+plot_pop(Livings_only=True,N_species=True,yuplimit=200):
+```
+It returns a plot of all species biomasses over time if **Livings_only** is set True. **N_species** when set True add to the plot a curve with the number of different species alive over time.
+**yuplimit** allows to adjust the y-axis upper limit useful when species biomasses have huge value differences.
 
 **Workflow**
 
