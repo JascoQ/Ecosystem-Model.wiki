@@ -280,8 +280,9 @@ import DCM
 eco_system=DCM()
 eco_system.Evolve(150,1)
 eco_system.plot_pop(Livings_only=True,species_t=False,yuplimit=False)
-![DCM_plot](https://user-images.githubusercontent.com/68162006/94610158-255ff280-02a0-11eb-8552-cfbb63e89ab4.png)
 ```
+![DCM_plot](https://user-images.githubusercontent.com/68162006/94610158-255ff280-02a0-11eb-8552-cfbb63e89ab4.png)
+
 
 **Workflow**
 
