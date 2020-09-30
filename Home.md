@@ -296,6 +296,42 @@ eco_system.plot_pop(Livings_only=True,species_t=False,yuplimit=False)
 ```
 ![DCM_plot](https://user-images.githubusercontent.com/68162006/94610158-255ff280-02a0-11eb-8552-cfbb63e89ab4.png)
 
+**DCM Variables**
+* **Costants**: Lotka-Volterra equations can be tuned through adjusting a set of costant which are listed below:
+> S
+
+Maximum number of different species (default=2500)
+> l_max 
+
+Maximum number of preys which can be assigned to a new species arrived to the ecosystem (default=8).
+> R 
+
+Basal species external resources intake (default=100).
+> gamma0
+ 
+It represents a sort of efficiency in absorbing external resources (default=0.2).
+> gamma_max
+
+Maximum value that can be extracted for a interaction matrix component.
+
+>N_c
+
+Threshold value for surviving. Any species whose biomass value goes below N_c goes extincted (default=0.5).
+>N_i
+
+Starting biomass value for new species (default=10).
+>alpha
+
+It represents a dissipation term in the Lotka-Volterra equation (default=0.5)
+>beta
+
+Add stability to the system by expressing a negative feedback to the growth rate of each species (default=0.1)
+ 
+* **gamma**: Interaction matrix
+* **pool** : an array filled with all the possible species ID.
+* **N** : an array in which each component contain the relative species ID current biomass value.
+* **population_t**:  an array which each time step stores the whole N array. So, once the ecosystem has evolved, it is possible to keeping track of all the species biomass evolution.
+* **species_t**: it keeps track of the number of different species alive through time.
 
 **Workflow**
 
