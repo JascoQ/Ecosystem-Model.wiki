@@ -1,3 +1,6 @@
+![ecosystem-services-definition-examples](https://user-images.githubusercontent.com/68162006/94708885-5fcf9b00-0345-11eb-8925-4edc05b09be8.jpg)
+
+
 **What is an Ecology model?**
 
 An ecology model is a representation of a natural environment using math and few assumptions.
@@ -10,11 +13,12 @@ Also there's an option to add a constant migration flux to the system to study t
 
 **Two approaches** 
 
-The algorithm is based on a 2018 article called _Diversity patterns from ecological models at dynamical equilibrium_ and it proposes two different approaches:
+The algorithm is based on a 2018 article written by _U. Bastolla, M. Lässig, S.C. Manrubia and A. Valleriani_ called _Diversity patterns from ecological models at dynamical equilibrium_ and it proposes two different approaches:
 * **I**ndividual **B**ased **M**odel 
 * **D**eterministic **C**ontinuous **M**odel.
 
 The first one consider each species individual as one separate array with its relative energy, the species number and a unique **ID** number to keep track of its evolution. 
+The latter treats each species as a singular individual with its biomass and uses Lotka-Volterra equations to compute biomass values over time.
 
 **Interaction Matrix**
 
@@ -297,35 +301,36 @@ eco_system.plot_pop(Livings_only=True,species_t=False,yuplimit=False)
 ![DCM_plot](https://user-images.githubusercontent.com/68162006/94610158-255ff280-02a0-11eb-8552-cfbb63e89ab4.png)
 
 **DCM Variables**
-* **Costants**: Lotka-Volterra equations can be tuned through adjusting a set of costant which are listed below:
-> S
+* **Costants**: Lotka-Volterra equations can be tuned through adjusting a set of costant which are listed below (the associated value is the default one):
 
-Maximum number of different species (default=2500)
-> l_max 
+> S = 2500
 
-Maximum number of preys which can be assigned to a new species arrived to the ecosystem (default=8).
-> R 
+Maximum number of different species.
+> l_max = 8
 
-Basal species external resources intake (default=100).
-> gamma0
+Maximum number of preys which can be assigned to a new species arrived to the ecosystem
+> R = 100
+
+Basal species external resources intake.
+> gamma0 = 0.2
  
-It represents a sort of efficiency in absorbing external resources (default=0.2).
-> gamma_max
+It represents a sort of efficiency in absorbing external resources .
+> gamma_max = 5
 
 Maximum value that can be extracted for a interaction matrix component.
 
->N_c
+>N_c = 0.5
 
-Threshold value for surviving. Any species whose biomass value goes below N_c goes extincted (default=0.5).
->N_i
+Threshold value for surviving. Any species whose biomass value goes below N_c goes extincted.
+>N_i = 10
 
-Starting biomass value for new species (default=10).
->alpha
+Starting biomass value for new species.
+>alpha = 0.5
 
-It represents a dissipation term in the Lotka-Volterra equation (default=0.5)
->beta
+It represents a dissipation term in the Lotka-Volterra equation.
+>beta = 0.1
 
-Add stability to the system by expressing a negative feedback to the growth rate of each species (default=0.1)
+Add stability to the system by expressing a negative feedback to the growth rate of each species.
  
 * **gamma**: Interaction matrix
 * **pool** : an array filled with all the possible species ID.
@@ -340,6 +345,8 @@ The algorithm follows few initial steps and then allows to "play" with the ecosy
 * choose their relative argument values (if any)
 * The interaction matrix is build
 
+
+![Mitchell_et_al_Press_Release_Fig_1](https://user-images.githubusercontent.com/68162006/94708718-2eef6600-0345-11eb-8d11-a42087dc76d7.png)
 
 
 
