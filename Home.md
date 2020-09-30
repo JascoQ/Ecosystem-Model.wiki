@@ -344,6 +344,9 @@ The algorithm follows few initial steps and then allows to "play" with the ecosy
 * initialize an **IBM** or **DCM** object
 * choose their relative argument values (if any)
 * The interaction matrix is build
+* Evolve ecosystem for an arbitrary number of time steps.
+* Visualize and adjust plots describing the ecosystem evolution
+
 
 
 ![Mitchell_et_al_Press_Release_Fig_1](https://user-images.githubusercontent.com/68162006/94708718-2eef6600-0345-11eb-8d11-a42087dc76d7.png)
