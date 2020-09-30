@@ -200,6 +200,19 @@ eco_system.Evolve(200,I,dt=1,verbose=False,show_results=True)
 ```
 ![plot_test](https://user-images.githubusercontent.com/68162006/94047174-0231d080-fdd2-11ea-8cb5-69562f236efa.png)
 
+**IBM Variables**
+
+* **Area**: it represents the ecosystem area.
+* **Basals**: an array with all the basal species ID
+* **Predators**: an array with all the non basal species ID
+* **all_species**: an array with all the species ID
+* **C**: interaction matrix
+* **Individuals[Energy][Species_ID][ID]**: an array in which each row represents an individual with 3 components which stands for Energy, Species, individual unique ID.
+
+* **Population_t**: it's an array which each time step stores the whole Individuals array. So, once the ecosystem has evolved, it is possible to keeping track of all the individuals evolution.
+
+* **N_births**: It counts the total number of births in an ecosystem
+* **N_deaths**: same as above, but for the deaths count.
 
 **DCM**
 
