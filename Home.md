@@ -189,6 +189,11 @@ plot_pop(Animals=True,Basals=True,Species=True,Area=False):
 Returns a plot of the Basals/Animals/Species counts over time based on the given arguments.
 It's the function called with default args inside **Evolve** function when "show_results" arg is set True.
 
+```ruby
+food_web():
+```
+It returns a graphic visualization of the network **G** associated to the interaction matrix. 
+
 **IBM script example**
 
 ```ruby
@@ -217,6 +222,8 @@ eco_system.Evolve(200,I,dt=1,verbose=False,show_results=True)
 
 * **N_births**: It counts the total number of births in an ecosystem
 * **N_deaths**: same as above, but for the deaths count.
+* **G**: the graph associated to the **gamma** matrix when intended as adjacency matrix.
+
 
 **DCM**
 
@@ -290,6 +297,12 @@ plot_pop(Livings_only=True,species_t=True,yuplimit=200):
 It returns a plot of all species biomasses over time if **Livings_only** is set True. **species_t** when set True add to the plot a curve with the number of different species alive over time.
 **yuplimit** allows to adjust the y-axis upper limit useful when species biomasses have huge value differences. When left to False, it assumed the biggest biomass value found in the population array.
 
+```ruby
+food_web(labels==False):
+```
+returns the graphic visualization of the graph associated to the interaction matrix referred only to living species.
+Since the species ID for DCM are unsuitable for nodes label in the plot, they will be labelled starting from 0. When argument labels is True, a dictionary is printed with all the relationship between plot labels and species ID.
+
 **DCM script example**
 
 ```ruby
@@ -338,6 +351,7 @@ Add stability to the system by expressing a negative feedback to the growth rate
 * **population_t**:  an array which each time step stores the whole N array. So, once the ecosystem has evolved, it is possible to keeping track of all the species biomass evolution.
 * **species_t**: it keeps track of the number of different species alive through time.
 
+* **G**: the graph associated to the **gamma** matrix when intended as adjacency matrix.
 **Workflow**
 
 The algorithm follows few initial steps and then allows to "play" with the ecosystem:
