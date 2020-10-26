@@ -192,7 +192,9 @@ It's the function called with default args inside **Evolve** function when "show
 ```ruby
 food_web(draw=False):
 ```
-It returns a graphic visualization of the network **G** associated to the interaction matrix along with the average number of preys for predator and the average number of predators for prey, both computed through NetworkX methods on the food web.
+It returns a graphic visualization of the network **G** associated to the interaction matrix along with the average number of preys for predator, the average number of predators for prey and the total number of edges in the network. All these measurements are computed through NetworkX methods on the food web.
+
+A foodweb network associated to an ecosystem has the nodes as species, while the edges represents the prey-predator relationship between species.
 
 **IBM script example**
 
