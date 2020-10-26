@@ -103,9 +103,9 @@ current_situation():
 ```
 prints all the different counts (Individuals alive, different species alive, Animals/Basal species alive, number of births, number of deaths, days passed by.
 ```ruby
-Add_invidual(Species=False,energy=b): 
+Add_invidual(Species=-1,energy=b): 
 ```
-this function adds a species individual to the ecosystem. When Species is specified as an integer number the method will add that specified species to the ecosystem, while when the arg is False, the individual species is randomly draw. 
+this function adds a species individual to the ecosystem. When Species is specified as an integer number the method will add that specified species to the ecosystem, while when the arg is negative, the individual species is randomly draw. 
 The energy arg likewise act as the species arg. When specified, the newborn will have a start energy equal to the input, otherwise it will have an energy equal to the b costant.
 ```ruby
 Deaths(): 
@@ -118,9 +118,9 @@ As explained above, each time step checks if any individual energy is above a fi
 In the case of basals species, the birth occurs only if Num. Basals < Area.
 
 ```ruby
-Individuals_per_species(plot=False):
+Individuals_per_species():
 ```
-returns a list with L components where L is the number of the different alive species. Also, if plot is set to True, an histogram of those counts will be plotted.
+Computes and plot an histogram representing the individuals count for each different species in the ecosystem.
 
 ```ruby
 Create_Pairs():
@@ -161,7 +161,7 @@ Possible interactions:
 
 
 ```ruby
-Evolve(Time,I,dt=1,verbose=False,show_results=False):
+Evolve(Time,I,dt=1,verbose='days',show_results=False):
 ```
 
 Evolve is the main class function that enclose all the above methods in order to properly simulate the time evolution.
@@ -179,7 +179,7 @@ Each time step two random individuals migrate to the ecosystem.
 I=2, dt=3 →
 Each 3 time step two random individuals migrate to the ecosystem.
 
-* verbose: allows, when True, the process status printing during the computing of all the time steps.
+* verbose: When set to "True" or "full" it will prints, for each timestep, information on ecosystem evolution. If set to 'days' as default, it will print only how many timesteps (days) have passed. Also, if set to "False", no information will be printed.
 * show_results: if True, prints after the last time step, a plot representing the counts of Animal/Basal species in the ecosystem through time.
 
 
@@ -190,9 +190,9 @@ Returns a plot of the Basals/Animals/Species counts over time based on the given
 It's the function called with default args inside **Evolve** function when "show_results" arg is set True.
 
 ```ruby
-food_web():
+food_web(draw=False):
 ```
-It returns a graphic visualization of the network **G** associated to the interaction matrix. 
+It returns a graphic visualization of the network **G** associated to the interaction matrix along with the average number of preys for predator and the average number of predators for prey, both computed through NetworkX methods on the food web.
 
 **IBM script example**
 
