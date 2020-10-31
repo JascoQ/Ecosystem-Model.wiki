@@ -50,12 +50,20 @@ Consider a species number **S<sub>x</sub>**, then for each species with **S<sub>
 
 **IBM**
 The individual approach treats all the species as discrete units with unique ID and energy value. 
-To initialize an IBM object from its class:
+To initialize an IBM object from its class, you must decide which interaction method you want for your ecosystem between Random and Cascade methods.
+
+Then, you can initialize an object from an hereditary class that could be RM_IBM or CM_IBM.
 
 ```ruby
-import IBM
-eco_system=IBM(Area,Interaction Method)
+
+eco_system=RM_IBM(Area, Animal_species,Basals_species)
 ```
+
+```ruby
+
+eco_system=CM_IBM(Area, Overall_species)
+```
+
 Area argument accept only each kind of numerical type. Any input with decimal digit will be rounded to integer.
 Interaction method accept only two strings already explained above: **RM** and **CM**.
 
@@ -82,7 +90,7 @@ get_params():
 just prints all the IBM arguments with the current costants values.
 
 ```ruby
-Basals_counts():
+basals_counts():
 ```
 prints the integer number representing the count of basal species alive.
 
@@ -103,32 +111,48 @@ current_situation():
 ```
 prints all the different counts (Individuals alive, different species alive, Animals/Basal species alive, number of births, number of deaths, days passed by.
 ```ruby
-Add_invidual(Species=-1,energy=b): 
+add_invidual(Species=-1,energy=b): 
 ```
 this function adds a species individual to the ecosystem. When Species is specified as an integer number the method will add that specified species to the ecosystem, while when the arg is negative, the individual species is randomly draw. 
 The energy arg likewise act as the species arg. When specified, the newborn will have a start energy equal to the input, otherwise it will have an energy equal to the b costant.
 ```ruby
-Deaths(): 
+deaths(): 
 ```
 This function is called each time step and it computes a death chance among all the living individuals. Also it checks if any energy's individual is below 0, then deletes from the living individuals all the death ones and returns the total number of deaths.
 ```ruby
-Births()
+births()
 ```
 As explained above, each time step checks if any individual energy is above a fixed threshold (**E_rep**). If an individual with species=S has its energy above **E_rep**, then Add_Individual(Species=S) is called in order to add a newborn individual with fixed energy.
 In the case of basals species, the birth occurs only if Num. Basals < Area.
 
 ```ruby
-Individuals_per_species():
+get_params()
+```
+It prints and returns all the currents ecosystem parameters
+
+```ruby
+set_params(params_arr)
+```
+It changes all the ecosystem parameters with the params_arr components in this order:  Area, E_rep, P_death, E_max, delta, l, d, b
+
+```ruby
+set_default()
+```
+It calls set_params method with params_arr argument set as self.default_params.
+
+
+```ruby
+individuals_per_species()
 ```
 Computes and plot an histogram representing the individuals count for each different species in the ecosystem.
 
 ```ruby
-Create_Pairs():
+create_Pairs():
 ```
 As we will see later, each time step is necessary to pair all the alive individuals in the ecosystem. The Create_Pairs() method, once called returns an array with shape (L//2, 2) filled with couple of individual IDs. sThe L//2 notation stands for the rounded result of L/2.
 
 ```ruby
-Get_individual(ID):
+get_individual(ID):
 ```
 Returns an array containing all the ID individual features: Energy, species number, ID.
 Any edit to those values will change the actual individual parameters.
@@ -141,7 +165,7 @@ for p in pairs:
     spec_2=eco_system.Get_individual(p[1])
 ```
 ```ruby
-Interaction_dynamics(species_1,species_2,is_there_space=True):
+interaction_dynamics(species_1,species_2,is_there_space=True):
 ```
 This function is called inside the main loop and encloses all the different cases of interaction which can occur between two species.
 is_there_space is a boolean argument given each time step by the condition Num.Basals<Area.
@@ -161,10 +185,10 @@ Possible interactions:
 
 
 ```ruby
-Evolve(Time,I,dt=1,verbose='days',show_results=False):
+evolve(Time,I,dt=1,verbose='days',show_results=False):
 ```
 
-Evolve is the main class function that enclose all the above methods in order to properly simulate the time evolution.
+evolve is the main class function that enclose all the above methods in order to properly simulate the time evolution.
 
 **Args:**
 * Time: it accepts only integers representing the desired time steps number.
@@ -200,20 +224,21 @@ A foodweb network associated to an ecosystem has the nodes as species, while the
 
 ```ruby
 Area=10000
-method="RM"
-eco_system=IBM(Area,method)
-Input how many animal species:
-1000
-Input how many basal species:
-100
+Animal_species=1000
+Basal_species=100
+
+eco_system=RM_IBM(Area,Animal_species,Basal_species)
+
 I=1
-eco_system.Evolve(200,I,dt=1,verbose=False,show_results=True)
+eco_system.evolve(200,I,dt=1,verbose=False,show_results=True)
 ```
 ![plot_test](https://user-images.githubusercontent.com/68162006/94047174-0231d080-fdd2-11ea-8cb5-69562f236efa.png)
 
 **IBM Variables**
 
 * **Area**: it represents the ecosystem area.
+* **all the single ecosystem paramters**
+* **default_params**: an array with all the default ecosystem parameters.
 * **Basals**: an array with all the basal species ID
 * **Predators**: an array with all the non basal species ID
 * **all_species**: an array with all the species ID
@@ -250,12 +275,12 @@ Eco_system=DCM()
 
 **Class Methods**
 ```ruby
-Livings(pop=None):
+livings(pop=None):
 ```
 Returns an array filled with all the species ID which have a biomass value greater than zero.
 
 ```ruby
-Animals(pop=None):
+animals(pop=None):
 ```
 Returns an array filled with all the species ID which are alive but without counting the basal species.
 
@@ -265,7 +290,23 @@ get_index(ID,prey=False,predator=False):
 Returns one or two array filled with the ID.respectively of preys species and predator species of the species ID given as first argument.
 
 ```ruby
-New_species():
+get_params()
+```
+It prints and returns all the currents ecosystem parameters
+
+```ruby
+set_params(params_arr)
+```
+It changes all the ecosystem parameters with the params_arr components in this order:  l_max, R, gamma0, gamma_max, N_c, N_i, alpha, beta.
+
+```ruby
+set_default()
+```
+It calls set_params method with params_arr argument set as self.default_params.
+
+
+```ruby
+new_species():
 ```
 This function is called in the migration section and when allowed to execute it extracts a not yet aliving species from the pool and randomly assigns preys from the set of ecosystem livings species. 
 The new species will have a fixed starting biomass.
@@ -346,7 +387,8 @@ It represents a dissipation term in the Lotka-Volterra equation.
 >beta = 0.1
 
 Add stability to the system by expressing a negative feedback to the growth rate of each species.
- 
+
+* **default_params**: an array with all the default ecosystem parameters. 
 * **gamma**: Interaction matrix
 * **pool** : an array filled with all the possible species ID.
 * **N** : an array in which each component contain the relative species ID current biomass value.
